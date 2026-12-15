@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+const base = import.meta.env.BASE_URL;
+const linkTo = (href: string) => `${base}${href}`.replace(/\/+/g, '/');
+---
+
+<BaseLayout title="Awards & Service | Chi-Seng Lam" description="Awards and service of Professor Chi-Seng Lam, now presented on two separate pages: Awards and Service.">
+  <PageHero
+    eyebrow="Awards & Service"
+    title="This section now has two pages."
+    lead="Awards and service are presented separately. Choose the page you need — the content itself is unchanged."
+  />
+
+  <section class="section white">
+    <div class="container two-col">
+      <div>
+        <p class="eyebrow">Recognition</p>
+        <h2 class="subhead">Awards</h2>
+        <p style="color:var(--muted)">Selected honours, academic awards and honours, and student awards under supervision or advisory, with photo galleries.</p>
+        <p style="margin-top:26px"><a class="button" href={linkTo('awards/')}>Go to Awards <span aria-hidden="true">→</span></a></p>
+      </div>
+      <div>
+        <p class="eyebrow">Community</p>
+        <h2 class="subhead">Service</h2>
+        <p style="color:var(--muted)">Editorial appointments, IEEE service, peer-review recognition, and the seminars and technical talks hosted by the group.</p>
+        <p style="margin-top:26px"><a class="button secondary" href={linkTo('service/')}>Go to Service <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

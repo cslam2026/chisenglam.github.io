@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { highlyCitedPublications, profile, scholarlyMetrics } from '../data/site';
+import { booksAndChapters, conferencePapers, journalPapers, patents } from '../data/publications';
+---
+
+<BaseLayout title="Publications | Chi-Seng Lam" description="Selected publications by Professor Chi-Seng Lam in power electronics, integrated circuits, renewable energy, and wireless power transfer.">
+  <PageHero eyebrow="Publications" title="Selected contributions in power electronics and integrated circuits." lead="A representative selection spanning journals and leading IEEE conferences. For the latest and complete record, consult Google Scholar, IEEE Xplore, or the official University of Macau profile." meta={[`${booksAndChapters.length + patents.length + journalPapers.length + conferencePapers.length} listed entries`, `${journalPapers.length} journal papers`, `${booksAndChapters.length} books & chapters`]} />
+
+  <section class="stats" aria-label="Research impact">
+    <div class="container stats-grid">
+      <div class="stat"><strong>{scholarlyMetrics.scholar.citations}</strong><span>Google Scholar citations</span></div>
+      <div class="stat"><strong>{scholarlyMetrics.scholar.hIndex}</strong><span>Google Scholar h-index</span></div>
+      <div class="stat"><strong>{scholarlyMetrics.scholar.i10Index}</strong><span>Google Scholar i10-index</span></div>
+      <div class="stat"><strong>{scholarlyMetrics.ieee.publications}</strong><span>IEEE Xplore records</span></div>
+    </div>
+    <p class="container metrics-note">Profile metrics retrieved {scholarlyMetrics.retrieved}. Citation counts are dynamic and differ across databases.</p>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Research impact</p>
+        <div><h2>Highly cited work</h2><p>Selected papers with the highest citation counts shown on the public Google Scholar profile at the retrieval date.</p></div>
+      </div>
+      <div class="publication-list">
+        {highlyCitedPublications.map((pub) => (
+          <article class="publication">
+            <span class="pub-year">{pub.year}</span>
+            <div><h2>{pub.title}</h2><p>{pub.authors}</p><p><em>{pub.venue}</em></p></div>
+            <span class="pub-type">{pub.citations} citations</span>
+          </article>
+        ))}
+      </div>
+      <p class="archive-note"><sup class="corr">*</sup> <strong>Corresponding author</strong>. The full record below marks Chi-Seng Lam in bold.</p>
+      <div class="profile-links">
+        <a class="button" href={profile.googleScholar} target="_blank" rel="noreferrer">Google Scholar <span aria-hidden="true">↗</span></a>
+        <a class="button secondary" href={profile.ieeeXplore} target="_blank" rel="noreferrer">IEEE Xplore <span aria-hidden="true">↗</span></a>
+        <a class="button secondary" href={profile.orcid} target="_blank" rel="noreferrer">ORCID <span aria-hidden="true">↗</span></a>
+        <a class="button secondary" href={profile.officialProfile} target="_blank" rel="noreferrer">Official UM profile <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section legacy-section">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Complete record</p><div><h2>Publications.</h2><p>Full list in the order of Professor Lam's master publication file — newest first within each category.</p></div></div>
+      <details class="archive-details" open>
+        <summary><span>Books &amp; book chapters</span><strong>{booksAndChapters.length}</strong></summary>
+        <ol class="archive-list numbered-archive">{booksAndChapters.map((item) => <li set:html={item} />)}</ol>
+      </details>
+      <details class="archive-details" open>
+        <summary><span>Patents</span><strong>{patents.length}</strong></summary>
+        <ol class="archive-list numbered-archive">{patents.map((item) => <li set:html={item} />)}</ol>
+      </details>
+      <details class="archive-details">
+        <summary><span>Journal &amp; magazine papers</span><strong>{journalPapers.length}</strong></summary>
+        <ol class="archive-list numbered-archive">{journalPapers.map((item) => <li set:html={item} />)}</ol>
+      </details>
+      <details class="archive-details">
+        <summary><span>Conference papers</span><strong>{conferencePapers.length}</strong></summary>
+        <ol class="archive-list numbered-archive">{conferencePapers.map((item) => <li set:html={item} />)}</ol>
+      </details>
+      <div class="archive-note pub-legend">
+        <p><strong>Chi-Seng Lam</strong> is indicated with “bold”.</p>
+        <p><strong>Corresponding author</strong> is indicated with “<sup class="corr">*</sup>”.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
